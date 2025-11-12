@@ -19,25 +19,55 @@ public class QuickSort {
 
     public static void cem(){
         int[] array = IO.gerarValoresAleatorios(100, 0, 10000);
+        long tempoInicio = IO.medirTempoIniciar();
+        IO.quickSort(array);
+        double tempo = IO.medirTempoFinalizarSegundos(tempoInicio);
+        IO.imprimirTempo(100, tempo);
+        
+        
     }
 
     public static void mil(){
         int[] array = IO.gerarValoresAleatorios(1000, 0, 10000);
+        long tempoInicio = IO.medirTempoIniciar();
+        IO.quickSort(array);
+        double tempo = IO.medirTempoFinalizarSegundos(tempoInicio);
+        IO.imprimirTempo(1000, tempo);
+
     }
 
     public static void dezMil(){
         int[] array = IO.gerarValoresAleatorios(10000, 0, 10000);
+        long tempoInicio = IO.medirTempoIniciar();
+        IO.quickSort(array);
+        double tempo = IO.medirTempoFinalizarSegundos(tempoInicio);
+        IO.imprimirTempo(10000, tempo);
+
     }
 
     public static void cemMil(){
         int[] array = IO.gerarValoresAleatorios(100000, 0, 10000);
+        long tempoInicio = IO.medirTempoIniciar();
+        IO.quickSort(array);
+        double tempo = IO.medirTempoFinalizarSegundos(tempoInicio);
+        IO.imprimirTempo(100000, tempo);
+
+
     }
 
     public static void umMilhao(){
         int[] array = IO.gerarValoresAleatorios(1000000, 0, 10000);
+        long tempoInicio = IO.medirTempoIniciar();
+        IO.quickSort(array);
+        double tempo = IO.medirTempoFinalizarSegundos(tempoInicio);
+        IO.imprimirTempo(1000000, tempo);
     }
     
     public static void dezMilhoes(){
         int[] array = IO.gerarValoresAleatorios(10000000, 0, 10000);
+        long tempoInicio = IO.medirTempoIniciar();
+        IO.quickSort(array);
+        double tempo = IO.medirTempoFinalizarSegundos(tempoInicio);
+        IO.imprimirTempo(10000000, tempo);
     }
 }

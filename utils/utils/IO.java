@@ -1,7 +1,14 @@
 package utils;
+import java.util.Arrays;
 import java.util.Random;
 
 public class IO{
+
+
+    public static void imprimirTempo(int qtdElementos ,double tempo){
+        System.out.println("==== " + qtdElementos + " ELEMENTOS ====");
+        System.out.println("Tempo: " + tempo + " segundos\n");
+    }
 
     public static int[] gerarValoresAleatorios(int n, int valor_min, int valor_max) {
         Random random = new Random();
@@ -32,57 +39,74 @@ public class IO{
         return duracao_segundos;
     }
 
-    public static void bubbleSort(int[] arr) {
-        int n = arr.length;
+   
+    // ------------------ BUBBLE SORT ------------------
+    public static int[] bubbleSort(int[] arr) {
+        int[] sorted = Arrays.copyOf(arr, arr.length);
+        int n = sorted.length;
         boolean swapped;
+
         for (int i = 0; i < n - 1; i++) {
             swapped = false;
             for (int j = 0; j < n - i - 1; j++) {
-                if (arr[j] > arr[j + 1]) {
-                    int temp = arr[j];
-                    arr[j] = arr[j + 1];
-                    arr[j + 1] = temp;
+                if (sorted[j] > sorted[j + 1]) {
+                    int temp = sorted[j];
+                    sorted[j] = sorted[j + 1];
+                    sorted[j + 1] = temp;
                     swapped = true;
                 }
             }
             if (!swapped) break;
         }
+        return sorted;
     }
 
-    //  INSERTION SORT 
-    public static void insertionSort(int[] arr) {
-        for (int i = 1; i < arr.length; i++) {
-            int key = arr[i];
+    // ------------------ INSERTION SORT ------------------
+    public static int[] insertionSort(int[] arr) {
+        int[] sorted = Arrays.copyOf(arr, arr.length);
+
+        for (int i = 1; i < sorted.length; i++) {
+            int key = sorted[i];
             int j = i - 1;
-            while (j >= 0 && arr[j] > key) {
-                arr[j + 1] = arr[j];
+            while (j >= 0 && sorted[j] > key) {
+                sorted[j + 1] = sorted[j];
                 j--;
             }
-            arr[j + 1] = key;
+            sorted[j + 1] = key;
         }
+        return sorted;
     }
 
-    //  SELECTION SORT 
-    public static void selectionSort(int[] arr) {
-        for (int i = 0; i < arr.length - 1; i++) {
+    // ------------------ SELECTION SORT ------------------
+    public static int[] selectionSort(int[] arr) {
+        int[] sorted = Arrays.copyOf(arr, arr.length);
+
+        for (int i = 0; i < sorted.length - 1; i++) {
             int minIndex = i;
-            for (int j = i + 1; j < arr.length; j++) {
-                if (arr[j] < arr[minIndex]) {
+            for (int j = i + 1; j < sorted.length; j++) {
+                if (sorted[j] < sorted[minIndex]) {
                     minIndex = j;
                 }
             }
-            int temp = arr[minIndex];
-            arr[minIndex] = arr[i];
-            arr[i] = temp;
+            int temp = sorted[minIndex];
+            sorted[minIndex] = sorted[i];
+            sorted[i] = temp;
         }
+        return sorted;
     }
 
-    //  MERGE SORT 
-    public static void mergeSort(int[] arr, int left, int right) {
+    // ------------------ MERGE SORT ------------------
+    public static int[] mergeSort(int[] arr) {
+        int[] sorted = Arrays.copyOf(arr, arr.length);
+        mergeSortRecursive(sorted, 0, sorted.length - 1);
+        return sorted;
+    }
+
+    private static void mergeSortRecursive(int[] arr, int left, int right) {
         if (left < right) {
             int mid = (left + right) / 2;
-            mergeSort(arr, left, mid);
-            mergeSort(arr, mid + 1, right);
+            mergeSortRecursive(arr, left, mid);
+            mergeSortRecursive(arr, mid + 1, right);
             merge(arr, left, mid, right);
         }
     }
@@ -106,29 +130,34 @@ public class IO{
         while (j < n2) arr[k++] = R[j++];
     }
 
-    //  COUNTING SORT 
-    public static void countingSort(int[] arr) {
-        int max = arr[0];
-        for (int num : arr) if (num > max) max = num;
+    // ------------------ COUNTING SORT ------------------
+    public static int[] countingSort(int[] arr) {
+        int[] sorted = Arrays.copyOf(arr, arr.length);
+        int max = sorted[0];
+        for (int num : sorted) if (num > max) max = num;
 
         int[] count = new int[max + 1];
-        for (int num : arr) count[num]++;
+        for (int num : sorted) count[num]++;
 
         int index = 0;
         for (int i = 0; i < count.length; i++) {
             while (count[i] > 0) {
-                arr[index++] = i;
+                sorted[index++] = i;
                 count[i]--;
             }
         }
+        return sorted;
     }
 
-    // RADIX SORT 
-    public static void radixSort(int[] arr) {
-        int max = getMax(arr);
+    // ------------------ RADIX SORT ------------------
+    public static int[] radixSort(int[] arr) {
+        int[] sorted = Arrays.copyOf(arr, arr.length);
+        int max = getMax(sorted);
+
         for (int exp = 1; max / exp > 0; exp *= 10) {
-            countingSortByDigit(arr, exp);
+            countingSortByDigit(sorted, exp);
         }
+        return sorted;
     }
 
     private static int getMax(int[] arr) {
@@ -153,12 +182,18 @@ public class IO{
         System.arraycopy(output, 0, arr, 0, n);
     }
 
-    // QUICK SORT
-    public static void quickSort(int[] arr, int low, int high) {
+    // ------------------ QUICK SORT ------------------
+    public static int[] quickSort(int[] arr) {
+        int[] sorted = Arrays.copyOf(arr, arr.length);
+        quickSortRecursive(sorted, 0, sorted.length - 1);
+        return sorted;
+    }
+
+    private static void quickSortRecursive(int[] arr, int low, int high) {
         if (low < high) {
             int pi = partition(arr, low, high);
-            quickSort(arr, low, pi - 1);
-            quickSort(arr, pi + 1, high);
+            quickSortRecursive(arr, low, pi - 1);
+            quickSortRecursive(arr, pi + 1, high);
         }
     }
 
