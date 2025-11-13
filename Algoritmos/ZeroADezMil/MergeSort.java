@@ -3,6 +3,10 @@ import utils.IO;
 
 public class MergeSort {
     public static void algoritmos(){
+        System.out.println("#### MERGE SORT ####\n");
+        System.out.println("Valores de 0 - 10000\n");
+
+
         // 100
         cem();
         // 1000

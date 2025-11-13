@@ -3,6 +3,10 @@ import utils.IO;
 
 public class InsertionSort {
     public static void algoritmos(){
+        System.out.println("#### INSERTION SORT ####\n");
+        System.out.println("Valores de 0 - 10000\n");
+
+
         // 100
         cem();
         // 1000

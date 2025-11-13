@@ -3,6 +3,10 @@ import utils.IO;
 
 public class CountingSort {
     public static void algoritmos(){
+        System.out.println("#### COUNTING SORT ####\n");
+        System.out.println("Valores de 0 - 10000\n");
+
+
         // 100
         cem();
         // 1000

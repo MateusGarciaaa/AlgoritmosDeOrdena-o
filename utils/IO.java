@@ -1,8 +1,16 @@
 package utils;
 import java.util.Arrays;
 import java.util.Random;
+import java.util.Scanner;
 
 public class IO{
+    final static Scanner tecladoScanner = new Scanner(System.in);
+
+    public static int lerValorInteiro(String solicitação){
+        System.out.print(solicitação);
+        int num = tecladoScanner.nextInt();
+        return num;
+    }
 
 
     public static void imprimirTempo(int qtdElementos ,double tempo){
@@ -17,7 +25,7 @@ public class IO{
         for (int i = 0; i < n; i++) {
             // Gera um número aleatório entre min (inclusivo) e max (inclusivo),
             //   e salva na posição i do vetor
-            vetor[i] = random.nextInt(valor_max - valor_min + 1) + valor_min;
+            vetor[i] = random.nextInt((valor_max-1) - valor_min + 1) + valor_min;
         }
         
         return vetor;
@@ -40,7 +48,7 @@ public class IO{
     }
 
    
-    // ------------------ BUBBLE SORT ------------------
+    //BUBBLE SORT 
     public static int[] bubbleSort(int[] arr) {
         int[] sorted = Arrays.copyOf(arr, arr.length);
         int n = sorted.length;
@@ -61,7 +69,7 @@ public class IO{
         return sorted;
     }
 
-    // ------------------ INSERTION SORT ------------------
+    //INSERTION SORT 
     public static int[] insertionSort(int[] arr) {
         int[] sorted = Arrays.copyOf(arr, arr.length);
 
@@ -77,7 +85,7 @@ public class IO{
         return sorted;
     }
 
-    // ------------------ SELECTION SORT ------------------
+    //SELECTION SORT
     public static int[] selectionSort(int[] arr) {
         int[] sorted = Arrays.copyOf(arr, arr.length);
 
@@ -95,7 +103,7 @@ public class IO{
         return sorted;
     }
 
-    // ------------------ MERGE SORT ------------------
+    //MERGE SORT
     public static int[] mergeSort(int[] arr) {
         int[] sorted = Arrays.copyOf(arr, arr.length);
         mergeSortRecursive(sorted, 0, sorted.length - 1);
@@ -130,7 +138,7 @@ public class IO{
         while (j < n2) arr[k++] = R[j++];
     }
 
-    // ------------------ COUNTING SORT ------------------
+    //COUNTING SORT
     public static int[] countingSort(int[] arr) {
         int[] sorted = Arrays.copyOf(arr, arr.length);
         int max = sorted[0];
@@ -149,7 +157,7 @@ public class IO{
         return sorted;
     }
 
-    // ------------------ RADIX SORT ------------------
+    //RADIX SORT
     public static int[] radixSort(int[] arr) {
         int[] sorted = Arrays.copyOf(arr, arr.length);
         int max = getMax(sorted);
@@ -182,7 +190,7 @@ public class IO{
         System.arraycopy(output, 0, arr, 0, n);
     }
 
-    // ------------------ QUICK SORT ------------------
+    //QUICK SORT
     public static int[] quickSort(int[] arr) {
         int[] sorted = Arrays.copyOf(arr, arr.length);
         quickSortRecursive(sorted, 0, sorted.length - 1);

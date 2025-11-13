@@ -3,6 +3,10 @@ import utils.IO;
 
 public class SelectionSort {
     public static void algoritmos(){
+        System.out.println("#### SELECTION SORT ####\n");        
+        System.out.println("Valores de 0 - 10000\n");
+
+
         // 100
         cem();
         // 1000

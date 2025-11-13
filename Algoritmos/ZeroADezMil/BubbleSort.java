@@ -3,6 +3,9 @@ import utils.IO;
 
 public class BubbleSort {
     public static void algoritmos(){
+        System.out.println("#### BUBBLE SORT ####\n");
+        System.out.println("Valores de 0 - 10000\n");
+
         // 100
         cem();
         // 1000
@@ -23,7 +26,6 @@ public class BubbleSort {
         IO.bubbleSort(array);
         double tempo = IO.medirTempoFinalizarSegundos(tempoInicio);
         IO.imprimirTempo(100, tempo);
-        
         
     }
 
